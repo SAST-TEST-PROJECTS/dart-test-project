@@ -1,0 +1,11 @@
+name: dart_test_project
+description: Vulnerable sample web application used as a SAST test fixture.
+version: 1.0.0
+
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+  shelf: ^1.4.0
+  shelf_router: ^1.1.4
+  sqlite3: ^2.4.0
