@@ -21,9 +21,14 @@ Response searchUsers(Request request) {
   return Response.ok(jsonEncode(userRepository.findByName(name)));
 }
 
+Response getConfiguredExport(Request request) {
+  return Response.ok(fileService.readConfiguredExport());
+}
+
 Future<void> main() async {
   final router = Router()
     ..get('/documents', getDocument)
-    ..get('/users', searchUsers);
+    ..get('/users', searchUsers)
+    ..get('/export', getConfiguredExport);
   await shelf_io.serve(router.call, InternetAddress.anyIPv4, 8080);
 }

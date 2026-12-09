@@ -9,4 +9,10 @@ class FileService {
     final file = File('$baseDir/$name');
     return file.readAsStringSync();
   }
+
+  String readConfiguredExport() {
+    final exportName = File('./config/export.name').readAsStringSync().trim();
+    final exportFile = File('$baseDir/$exportName');
+    return exportFile.readAsStringSync();
+  }
 }
